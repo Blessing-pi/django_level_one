@@ -1,0 +1,46 @@
+{% extends "posts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+    <h1 class="text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-2">
+        <i data-lucide="list" class="w-6 h-6 text-blue-500"></i>
+        All Posts
+    </h1>
+
+    {% if posts %}
+        <div class="space-y-4">
+            {% for post in posts %}
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-2">
+                        <a href="{% url 'post_detail' post.pk %}" class="hover:text-blue-600">{{ post.title }}</a>
+                    </h2>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                        {{ post.content|truncatechars:120 }}
+                    </p>
+
+                    <div class="flex items-center justify-between text-sm text-gray-500">
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            {{ post.created_at|date:"F j, Y" }}
+                        </span>
+
+                        <a href="{% url 'post_detail' post.pk %}" 
+                           class="flex items-center gap-1 text-blue-600 hover:text-blue-800">
+                            <i data-lucide="eye" class="w-4 h-4"></i> View
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-gray-500 italic">
+            No posts yet. 
+            <a href="{% url 'post_create' %}" class="text-blue-600 hover:underline">Create one</a>.
+        </p>
+    {% endif %}
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+{% endblock %}
